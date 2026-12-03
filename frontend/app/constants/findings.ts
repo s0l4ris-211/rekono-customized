@@ -79,6 +79,36 @@ export const findingTypes = [
     accentClass: "bg-rose-600",
     isTriageable: true,
   },
+  {
+    value: "Database",
+    plural: "Databases",
+    icon: "i-lucide-database",
+    color: "blue",
+    iconClass: "text-blue-500",
+    iconBgClass: "bg-blue-500/10",
+    accentClass: "bg-blue-500",
+    isTriageable: false,
+  },
+  {
+    value: "Table",
+    plural: "Tables",
+    icon: "i-lucide-table",
+    color: "indigo",
+    iconClass: "text-indigo-500",
+    iconBgClass: "bg-indigo-500/10",
+    accentClass: "bg-indigo-500",
+    isTriageable: false,
+  },
+  {
+    value: "Column",
+    plural: "Columns",
+    icon: "i-lucide-columns-3",
+    color: "violet",
+    iconClass: "text-violet-500",
+    iconBgClass: "bg-violet-500/10",
+    accentClass: "bg-violet-500",
+    isTriageable: false,
+  },
 ];
 
 export const triageStatuses = [

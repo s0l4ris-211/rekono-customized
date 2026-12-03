@@ -74,6 +74,9 @@ class Task(BaseModel):
     wordlists = models.ManyToManyField(Wordlist, related_name="tasks", blank=True)
     input_technologies = models.ManyToManyField(InputTechnology, related_name="tasks", blank=True)
     input_vulnerabilities = models.ManyToManyField(InputVulnerability, related_name="tasks", blank=True)
+    databases = models.ManyToManyField("findings.Database", related_name="tasks", blank=True)
+    tables = models.ManyToManyField("findings.Table", related_name="tasks", blank=True)
+    columns = models.ManyToManyField("findings.Column", related_name="tasks", blank=True)
 
     _project_field = "target__project"
 

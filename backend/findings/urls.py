@@ -4,7 +4,9 @@ from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
 from findings.views import (
+    ColumnViewSet,
     CredentialViewSet,
+    DatabaseViewSet,
     ExploitViewSet,
     HostViewSet,
     LatestHostsViewSet,
@@ -12,6 +14,7 @@ from findings.views import (
     OSINTViewSet,
     PathViewSet,
     PortViewSet,
+    TableViewSet,
     TechnologyViewSet,
     VulnerabilityViewSet,
 )
@@ -19,6 +22,9 @@ from findings.views import (
 router = SimpleRouter()
 router.register("osint", OSINTViewSet)
 router.register("hosts", HostViewSet)
+router.register("databases", DatabaseViewSet)
+router.register("tables", TableViewSet)
+router.register("columns", ColumnViewSet)
 router.register("ports", PortViewSet)
 router.register("paths", PathViewSet)
 router.register("technologies", TechnologyViewSet)

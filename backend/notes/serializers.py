@@ -8,21 +8,27 @@ from taggit.serializers import TaggitSerializer
 
 from findings.models import (
     OSINT,
+    Column,
     Credential,
+    Database,
     Exploit,
     Host,
     Path,
     Port,
+    Table,
     Technology,
     Vulnerability,
 )
 from findings.serializers import (
+    ColumnSerializer,
     CredentialSerializer,
+    DatabaseSerializer,
     ExploitSerializer,
     HostSerializer,
     OSINTSerializer,
     PathSerializer,
     PortSerializer,
+    TableSerializer,
     TechnologySerializer,
     VulnerabilitySerializer,
 )
@@ -49,6 +55,9 @@ links = [
     "technology",
     "vulnerability",
     "exploit",
+    "database",
+    "table",
+    "column",
 ]
 
 
@@ -155,6 +164,23 @@ class NoteSerializer(TaggitSerializer, LikeSerializer):
         queryset=Exploit.objects.all(),
     )
     exploit = ExploitSerializer(many=False, read_only=True)
+    database_id = PrimaryKeyRelatedField(
+        many=False,
+        write_only=True,
+        required=False,
+        allow_null=True,
+        source="database",
+        queryset=Database.objects.all(),
+    )
+    database = DatabaseSerializer(many=False, read_only=True)
+    table_id = PrimaryKeyRelatedField(
+        many=False, write_only=True, required=False, allow_null=True, source="table", queryset=Table.objects.all()
+    )
+    table = TableSerializer(many=False, read_only=True)
+    column_id = PrimaryKeyRelatedField(
+        many=False, write_only=True, required=False, allow_null=True, source="column", queryset=Column.objects.all()
+    )
+    column = ColumnSerializer(many=False, read_only=True)
 
     class Meta:
         """Serializer configuration for the notes."""
@@ -183,6 +209,12 @@ class NoteSerializer(TaggitSerializer, LikeSerializer):
             "vulnerability",
             "exploit_id",
             "exploit",
+            "database_id",
+            "database",
+            "table_id",
+            "table",
+            "column_id",
+            "column",
             "title",
             "body",
             "tags",

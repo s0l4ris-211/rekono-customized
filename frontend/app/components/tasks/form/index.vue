@@ -92,6 +92,33 @@
               validate();
             }
           "
+          @update-input-database="
+            (required) => {
+              requiredInputDatabase = required;
+              if (!required) {
+                database = undefined;
+              }
+              validate();
+            }
+          "
+          @update-input-table="
+            (required) => {
+              requiredInputTable = required;
+              if (!required) {
+                table = undefined;
+              }
+              validate();
+            }
+          "
+          @update-input-column="
+            (required) => {
+              requiredInputColumn = required;
+              if (!required) {
+                columns = [];
+              }
+              validate();
+            }
+          "
           @update-intensity="
             (newMinIntensity, newMaxIntensity) => {
               minIntensity = newMinIntensity;
@@ -147,6 +174,42 @@
           @update-vulnerabilities="
             (newVulnerabilities) => {
               inputVulnerabilities = newVulnerabilities;
+              validate();
+            }
+          "
+        />
+        <TasksFormDatabases
+          v-show="item.title === 'Databases'"
+          :api="genericApi"
+          :required="requiredInputDatabase"
+          :target="target"
+          @update-database="
+            (newDatabase) => {
+              database = newDatabase;
+              validate();
+            }
+          "
+        />
+        <TasksFormTables
+          v-show="item.title === 'Tables'"
+          :api="genericApi"
+          :required="requiredInputTable"
+          :database="database"
+          @update-table="
+            (newTable) => {
+              table = newTable;
+              validate();
+            }
+          "
+        />
+        <TasksFormColumns
+          v-show="item.title === 'Columns'"
+          :api="genericApi"
+          :required="requiredInputColumn"
+          :table="table"
+          @update-columns="
+            (newColumns) => {
+              columns = newColumns;
               validate();
             }
           "
@@ -245,6 +308,27 @@ const stepperItems = computed(() => {
       icon: "i-lucide-bug",
     });
   }
+  if (requiredInputDatabase.value) {
+    items.push({
+      title: "Databases",
+      description: "Select the target database",
+      icon: "i-lucide-database",
+    });
+  }
+  if (requiredInputTable.value) {
+    items.push({
+      title: "Tables",
+      description: "Select the target table",
+      icon: "i-lucide-table",
+    });
+  }
+  if (requiredInputColumn.value) {
+    items.push({
+      title: "Columns",
+      description: "Select the target columns",
+      icon: "i-lucide-columns-3",
+    });
+  }
   items.push({
     title: "Schedule",
     icon: "i-lucide-calendar-days",
@@ -272,6 +356,12 @@ const inputTechnologies = ref([]);
 const requiredInputTechnology = ref(false);
 const inputVulnerabilities = ref([]);
 const requiredInputVulnerability = ref(false);
+const database = ref();
+const requiredInputDatabase = ref(false);
+const table = ref();
+const requiredInputTable = ref(false);
+const columns = ref([]);
+const requiredInputColumn = ref(false);
 const scheduledAt = ref(null);
 const repeatIn = ref(null);
 const repeatTimeUnit = ref("Days");
@@ -284,7 +374,10 @@ function validate(): FormError[] {
     intensity.value &&
     (wordlists.value.length > 0 || !requiredWordlist.value) &&
     (inputTechnologies.value.length > 0 || !requiredInputTechnology.value) &&
-    (inputVulnerabilities.value.length > 0 || !requiredInputVulnerability.value)
+    (inputVulnerabilities.value.length > 0 || !requiredInputVulnerability.value) &&
+    (database.value || !requiredInputDatabase.value) &&
+    (table.value || !requiredInputTable.value) &&
+    (columns.value.length > 0 || !requiredInputColumn.value)
   ) {
     emit("validation-change", true);
   } else {
@@ -312,6 +405,9 @@ function submit() {
         wordlists: wordlists.value,
         input_technologies: inputTechnologies.value,
         input_vulnerabilities: inputVulnerabilities.value,
+        databases: database.value ? [database.value] : [],
+        tables: table.value ? [table.value] : [],
+        columns: columns.value,
       },
       {},
       "Scan",

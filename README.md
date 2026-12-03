@@ -96,3 +96,36 @@ Rekono is licensed under the [GNU GENERAL PUBLIC LICENSE Version 3](./LICENSE.tx
 # Disclaimer
 
 Rekono is intended only for authorized security testing, education and research, so you must have explicit permission to test every target that you add to it. You are solely responsible for the use that you make of the project, which its authors, maintainers and contributors provide as is, without warranty of any kind, and for which they accept no liability for any damage or legal consequence arising from its misuse.
+
+## Credits and Attribution
+
+This project is a customized version of [Rekono](https://github.com/pablosnt/rekono), originally developed by [Pablo Sanz](https://github.com/pablosnt).
+
+The original Rekono project provided the foundation for this repository. This customized version includes additional tool integrations, backend enhancements, and frontend functionality.
+
+### Original Project
+- **Project:** [Rekono](https://github.com/pablosnt/rekono)
+- **Original Author:** [Pablo Sanz](https://github.com/pablosnt)
+
+### Custom Enhancements
+
+#### Additional Tool Integrations
+- Ghauri integration
+- Dalfox integration
+- Feroxbuster integration
+- WPScan integration
+
+#### Enhanced Target Management
+- Previously, targets could only be added using IP addresses.
+- Now, users can add different types of targets, including IP addresses, domains, HTTP/HTTPS URLs, and paths.
+
+#### Database, Table, and Column Support
+- Added Database, Table, and Column as supported finding types.
+- Added related backend models, migrations, and frontend pages.
+- Integrated database, table, and column selection into relevant task and finding workflows.
+
+### Attribution
+
+All original project rights and attributions remain with their respective owners. Custom modifications and enhancements are maintained in this repository.
+
+For the original project, visit [pablosnt/rekono](https://github.com/pablosnt/rekono).

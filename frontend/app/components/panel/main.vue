@@ -18,6 +18,9 @@ const badges = reactive({
   ports: "",
   technologies: "",
   paths: "",
+  databases: "",
+  tables: "",
+  columns: "",
   osint: "",
   credentials: "",
   vulnerabilities: "",
@@ -71,6 +74,24 @@ const items = computed(() => [
         to: "/paths",
         badge: badges.paths || undefined,
       },
+      {
+        label: "Databases",
+        icon: "i-lucide-database",
+        to: "/databases",
+        badge: badges.databases || undefined,
+      },
+      {
+        label: "Tables",
+        icon: "i-lucide-table",
+        to: "/tables",
+        badge: badges.tables || undefined,
+      },
+      {
+        label: "Columns",
+        icon: "i-lucide-columns-3",
+        to: "/columns",
+        badge: badges.columns || undefined,
+      },
     ],
   },
   {
@@ -78,12 +99,6 @@ const items = computed(() => [
     icon: "i-lucide-scan",
     defaultOpen: true,
     children: [
-      {
-        label: "OSINT",
-        icon: "i-lucide-rss",
-        to: "/osint",
-        badge: badges.osint || undefined,
-      },
       {
         label: "Credentials",
         icon: "i-lucide-key",
@@ -209,6 +224,15 @@ function loadBadges() {
   api
     .list("paths/", openFindings, false, 1, 1)
     .then((response: object) => (badges.paths = formatCount(response.total)));
+  api
+    .list("databases/", openFindings, false, 1, 1)
+    .then((response: object) => (badges.databases = formatCount(response.total)));
+  api
+    .list("tables/", openFindings, false, 1, 1)
+    .then((response: object) => (badges.tables = formatCount(response.total)));
+  api
+    .list("columns/", openFindings, false, 1, 1)
+    .then((response: object) => (badges.columns = formatCount(response.total)));
   api
     .list("osint/", activeFindings, false, 1, 1)
     .then((response: object) => (badges.osint = formatCount(response.total)));

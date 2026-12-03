@@ -10,11 +10,14 @@ from django_filters.filters import CharFilter, ModelChoiceFilter
 from findings.framework.filters import FindingFilter, TriageFindingFilter
 from findings.models import (
     OSINT,
+    Column,
     Credential,
+    Database,
     Exploit,
     Host,
     Path,
     Port,
+    Table,
     Technology,
     Vulnerability,
 )
@@ -222,4 +225,46 @@ class ExploitFilter(TriageFindingFilter):
             "title": ["exact", "icontains"],
             "edb_id": ["exact"],
             "reference": ["exact", "icontains"],
+        }
+
+
+class DatabaseFilter(FindingFilter):
+    """Filters to search the databases found in the targets."""
+
+    class Meta:
+        """Filter configuration adding the database fields to the common ones."""
+
+        model = Database
+        fields = {
+            **FindingFilter.Meta.fields.copy(),
+            "target": ["exact"],
+            "name": ["exact", "icontains"],
+        }
+
+
+class TableFilter(FindingFilter):
+    """Filters to search the tables found in the databases."""
+
+    class Meta:
+        """Filter configuration adding the table fields to the common ones."""
+
+        model = Table
+        fields = {
+            **FindingFilter.Meta.fields.copy(),
+            "database": ["exact"],
+            "name": ["exact", "icontains"],
+        }
+
+
+class ColumnFilter(FindingFilter):
+    """Filters to search the columns found in the tables."""
+
+    class Meta:
+        """Filter configuration adding the column fields to the common ones."""
+
+        model = Column
+        fields = {
+            **FindingFilter.Meta.fields.copy(),
+            "table": ["exact"],
+            "name": ["exact", "icontains"],
         }

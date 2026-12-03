@@ -41,3 +41,6 @@ class InputKeyword(Enum):
     HEADERS = 20
     HEADER_KEY = 21
     HEADER_VALUE = 22
+    DATABASE_NAME = 23
+    TABLE_NAME = 24
+    COLUMN_NAME = 25

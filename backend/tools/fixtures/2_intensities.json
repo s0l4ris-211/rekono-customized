@@ -304,5 +304,149 @@
             "argument": "--threads 50",
             "value": 5
         }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 36,
+        "fields": {
+            "tool": 21,
+            "argument": "",
+            "value": 1
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 37,
+        "fields": {
+            "tool": 21,
+            "argument": "",
+            "value": 2
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 38,
+        "fields": {
+            "tool": 21,
+            "argument": "",
+            "value": 3
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 39,
+        "fields": {
+            "tool": 21,
+            "argument": "",
+            "value": 4
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 40,
+        "fields": {
+            "tool": 21,
+            "argument": "",
+            "value": 5
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 41,
+        "fields": {
+            "tool": 22,
+            "argument": "",
+            "value": 1
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 42,
+        "fields": {
+            "tool": 22,
+            "argument": "",
+            "value": 2
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 43,
+        "fields": {
+            "tool": 22,
+            "argument": "",
+            "value": 3
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 44,
+        "fields": {
+            "tool": 22,
+            "argument": "",
+            "value": 4
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 45,
+        "fields": {
+            "tool": 22,
+            "argument": "",
+            "value": 5
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 46,
+        "fields": {
+            "tool": 23,
+            "argument": "",
+            "value": 1
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 47,
+        "fields": {
+            "tool": 23,
+            "argument": "",
+            "value": 2
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 48,
+        "fields": {
+            "tool": 23,
+            "argument": "",
+            "value": 3
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 49,
+        "fields": {
+            "tool": 23,
+            "argument": "",
+            "value": 4
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 50,
+        "fields": {
+            "tool": 23,
+            "argument": "",
+            "value": 5
+        }
+    },
+    {
+        "model": "tools.intensity",
+        "pk": 51,
+        "fields": {
+            "tool": 24,
+            "argument": "",
+            "value": 3
+        }
     }
 ]

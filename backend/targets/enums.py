@@ -16,6 +16,9 @@ class TargetType(models.TextChoices):
         NETWORK: Network in CIDR notation, like 192.168.1.0/24.
         IP_RANGE: Range of addresses, like 192.168.1.1-100.
         DOMAIN: Domain name that resolves to an IP address.
+        URL: Full URL (scheme, host, optional port and path) pointing at one
+          specific web service, for the targets that only make sense reached
+          through a fixed endpoint rather than by scanning the host's ports.
     """
 
     PRIVATE_IP = "Private IP"
@@ -23,6 +26,7 @@ class TargetType(models.TextChoices):
     NETWORK = "Network"
     IP_RANGE = "IP range"
     DOMAIN = "Domain"
+    URL = "URL"
 
 
 # Type annotation workaround for pytype compatibility

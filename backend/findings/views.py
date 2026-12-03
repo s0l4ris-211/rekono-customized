@@ -14,33 +14,42 @@ from rest_framework.response import Response
 
 from findings.enums import OSINTDataType, TriageStatus
 from findings.filters import (
+    ColumnFilter,
     CredentialFilter,
+    DatabaseFilter,
     ExploitFilter,
     HostFilter,
     OSINTFilter,
     PathFilter,
     PortFilter,
+    TableFilter,
     TechnologyFilter,
     VulnerabilityFilter,
 )
 from findings.framework.views import FindingViewSet, TriageFindingViewSet
 from findings.models import (
     OSINT,
+    Column,
     Credential,
+    Database,
     Exploit,
     Host,
     Path,
     Port,
+    Table,
     Technology,
     Vulnerability,
 )
 from findings.serializers import (
+    ColumnSerializer,
     CredentialSerializer,
+    DatabaseSerializer,
     ExploitSerializer,
     HostSerializer,
     OSINTSerializer,
     PathSerializer,
     PortSerializer,
+    TableSerializer,
     TechnologySerializer,
     VulnerabilitySerializer,
 )
@@ -281,3 +290,57 @@ class LatestVulnerabilitiesViewSet(LatestViewSet):
     ordering = ["-latest"]
     serializer_class = VulnerabilitySerializer
     filterset_class = VulnerabilityFilter
+
+
+class DatabaseViewSet(FindingViewSet):
+    """Read and fix the databases found in the targets.
+
+    Attributes:
+        queryset: All the databases, filtered later by project membership.
+        serializer_class: Serializer of the databases.
+        filterset_class: Filters of the databases.
+        search_fields: Free text search over the database name.
+        ordering_fields: Fields that the databases can be sorted by.
+    """
+
+    queryset = Database.objects.all()
+    serializer_class = DatabaseSerializer
+    filterset_class = DatabaseFilter
+    search_fields = ["name"]
+    ordering_fields = ["id", "target", "name"]
+
+
+class TableViewSet(FindingViewSet):
+    """Read and fix the tables found in the databases.
+
+    Attributes:
+        queryset: All the tables, filtered later by project membership.
+        serializer_class: Serializer of the tables.
+        filterset_class: Filters of the tables.
+        search_fields: Free text search over the table name.
+        ordering_fields: Fields that the tables can be sorted by.
+    """
+
+    queryset = Table.objects.all()
+    serializer_class = TableSerializer
+    filterset_class = TableFilter
+    search_fields = ["name"]
+    ordering_fields = ["id", "database", "name"]
+
+
+class ColumnViewSet(FindingViewSet):
+    """Read and fix the columns found in the tables.
+
+    Attributes:
+        queryset: All the columns, filtered later by project membership.
+        serializer_class: Serializer of the columns.
+        filterset_class: Filters of the columns.
+        search_fields: Free text search over the column name.
+        ordering_fields: Fields that the columns can be sorted by.
+    """
+
+    queryset = Column.objects.all()
+    serializer_class = ColumnSerializer
+    filterset_class = ColumnFilter
+    search_fields = ["name"]
+    ordering_fields = ["id", "table", "name"]

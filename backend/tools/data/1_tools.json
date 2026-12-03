@@ -358,5 +358,77 @@
             "icon": "https://www.kali.org/tools/gobuster/images/gobuster-logo.svg",
             "defectdojo_scan_type": null
         }
+    },
+    {
+        "model": "tools.tool",
+        "pk": 21,
+        "migration": "0005_add_ghauri",
+        "fields": {
+            "name": "Ghauri",
+            "command": "ghauri",
+            "script": null,
+            "script_directory_property": null,
+            "run_directory_property": null,
+            "ignore_exit_code": true,
+            "version_argument": "--version",
+            "output_format": null,
+            "reference": "https://github.com/r0oth3x49/ghauri",
+            "icon": null,
+            "defectdojo_scan_type": null
+        }
+    },
+    {
+        "model": "tools.tool",
+        "pk": 22,
+        "migration": "0006_add_feroxbuster",
+        "fields": {
+            "name": "Feroxbuster",
+            "command": "feroxbuster",
+            "script": null,
+            "script_directory_property": null,
+            "run_directory_property": null,
+            "ignore_exit_code": true,
+            "version_argument": "--version",
+            "output_format": "json",
+            "reference": "https://github.com/epi052/feroxbuster",
+            "icon": "https://www.kali.org/tools/feroxbuster/images/feroxbuster-logo.svg",
+            "defectdojo_scan_type": null
+        }
+    },
+    {
+        "model": "tools.tool",
+        "pk": 23,
+        "migration": "0007_add_dalfox",
+        "fields": {
+            "name": "Dalfox",
+            "command": "dalfox",
+            "script": null,
+            "script_directory_property": null,
+            "run_directory_property": null,
+            "ignore_exit_code": true,
+            "version_argument": "--version",
+            "output_format": "json",
+            "reference": "https://github.com/hahwul/dalfox",
+            "icon": "/dalfox-logo.png",
+            "defectdojo_scan_type": null
+        }
+    },
+    {
+        "model": "tools.tool",
+        "pk": 24,
+        "migration": "0008_add_wpscan",
+        "fields": {
+            "name": "WPScan",
+            "command": "wpscan",
+            "script": null,
+            "script_directory_property": null,
+            "run_directory_property": null,
+            "ignore_exit_code": true,
+            "version_argument": "--version",
+            "output_format": "json",
+            "reference": "https://github.com/wpscanteam/wpscan",
+            "icon": "https://www.kali.org/tools/wpscan/images/wpscan-logo.svg",
+            "defectdojo_scan_type": null
+        }
     }
 ]

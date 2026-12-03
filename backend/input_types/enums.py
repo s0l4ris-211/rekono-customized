@@ -23,6 +23,9 @@ class InputTypeName(TextChoices):
     WORDLIST = "Wordlist"
     AUTHENTICATION = "Authentication"
     HTTP_HEADER = "Http Header"
+    DATABASE = "Database"
+    TABLE = "Table"
+    COLUMN = "Column"
 
 
 # Type annotation workaround for pytype compatibility

@@ -1142,5 +1142,401 @@
             "required": false,
             "multiple": false
         }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 112,
+        "fields": {
+            "configuration": 52,
+            "name": "wordlist",
+            "argument": "{wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 113,
+        "fields": {
+            "configuration": 53,
+            "name": "wordlist",
+            "argument": "{wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 114,
+        "fields": {
+            "configuration": 54,
+            "name": "wordlist",
+            "argument": "{wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 115,
+        "fields": {
+            "configuration": 55,
+            "name": "wordlist",
+            "argument": "{wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 116,
+        "fields": {
+            "configuration": 56,
+            "name": "wordlist",
+            "argument": "{wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 117,
+        "fields": {
+            "configuration": 53,
+            "name": "database",
+            "argument": "{database_name}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 118,
+        "fields": {
+            "configuration": 54,
+            "name": "database",
+            "argument": "{database_name}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 119,
+        "fields": {
+            "configuration": 54,
+            "name": "table",
+            "argument": "{table_name}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 120,
+        "fields": {
+            "configuration": 55,
+            "name": "database",
+            "argument": "{database_name}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 121,
+        "fields": {
+            "configuration": 55,
+            "name": "table",
+            "argument": "{table_name}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 122,
+        "fields": {
+            "configuration": 55,
+            "name": "column",
+            "argument": "{column_name}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 123,
+        "fields": {
+            "configuration": 57,
+            "name": "wordlist",
+            "argument": "--wordlist {wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 124,
+        "fields": {
+            "configuration": 57,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 125,
+        "fields": {
+            "configuration": 58,
+            "name": "wordlist",
+            "argument": "--wordlist {wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 126,
+        "fields": {
+            "configuration": 58,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 127,
+        "fields": {
+            "configuration": 59,
+            "name": "wordlist",
+            "argument": "--wordlist {wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 128,
+        "fields": {
+            "configuration": 59,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 129,
+        "fields": {
+            "configuration": 60,
+            "name": "wordlist",
+            "argument": "--wordlist {wordlist}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 130,
+        "fields": {
+            "configuration": 60,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 135,
+        "fields": {
+            "configuration": 57,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 136,
+        "fields": {
+            "configuration": 58,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 137,
+        "fields": {
+            "configuration": 59,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 138,
+        "fields": {
+            "configuration": 60,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 139,
+        "fields": {
+            "configuration": 61,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 140,
+        "fields": {
+            "configuration": 61,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 141,
+        "fields": {
+            "configuration": 62,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 142,
+        "fields": {
+            "configuration": 62,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 143,
+        "fields": {
+            "configuration": 63,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 144,
+        "fields": {
+            "configuration": 63,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 145,
+        "fields": {
+            "configuration": 64,
+            "name": "url",
+            "argument": "{url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 146,
+        "fields": {
+            "configuration": 64,
+            "name": "headers",
+            "argument": "-H '{header_key}: {header_value}'",
+            "required": false,
+            "multiple": true
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 147,
+        "fields": {
+            "configuration": 65,
+            "name": "url",
+            "argument": "--url {url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 148,
+        "fields": {
+            "configuration": 66,
+            "name": "url",
+            "argument": "--url {url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 149,
+        "fields": {
+            "configuration": 67,
+            "name": "url",
+            "argument": "--url {url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 150,
+        "fields": {
+            "configuration": 68,
+            "name": "url",
+            "argument": "--url {url}",
+            "required": true,
+            "multiple": false
+        }
+    },
+    {
+        "model": "tools.argument",
+        "pk": 151,
+        "fields": {
+            "configuration": 68,
+            "name": "wordlist",
+            "argument": "--passwords {wordlist} --usernames {wordlist}",
+            "required": true,
+            "multiple": false
+        }
     }
 ]

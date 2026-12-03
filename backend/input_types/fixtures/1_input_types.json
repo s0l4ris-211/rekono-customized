@@ -108,5 +108,35 @@
             "fallback_model": null,
             "relationships": false
         }
+    },
+    {
+        "model": "input_types.inputtype",
+        "pk": 12,
+        "fields": {
+            "name": "Database",
+            "model": "findings.database",
+            "fallback_model": null,
+            "relationships": true
+        }
+    },
+    {
+        "model": "input_types.inputtype",
+        "pk": 13,
+        "fields": {
+            "name": "Table",
+            "model": "findings.table",
+            "fallback_model": null,
+            "relationships": true
+        }
+    },
+    {
+        "model": "input_types.inputtype",
+        "pk": 14,
+        "fields": {
+            "name": "Column",
+            "model": "findings.column",
+            "fallback_model": null,
+            "relationships": true
+        }
     }
 ]

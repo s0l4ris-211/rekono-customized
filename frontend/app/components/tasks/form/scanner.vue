@@ -106,6 +106,9 @@ const emit = defineEmits<{
   "update-wordlist": [supported: boolean, required: boolean];
   "update-input-technology": [required: boolean];
   "update-input-vulnerability": [required: boolean];
+  "update-input-database": [required: boolean];
+  "update-input-table": [required: boolean];
+  "update-input-column": [required: boolean];
   "update-intensity": [newMaxIntensity: number, newMinIntensity: number];
 }>();
 
@@ -125,6 +128,9 @@ const supportedWordlist = ref(false);
 const requiredWordlist = ref(false);
 const requiredInputTechnology = ref(false);
 const requiredInputVulnerability = ref(false);
+const requiredInputDatabase = ref(false);
+const requiredInputTable = ref(false);
+const requiredInputColumn = ref(false);
 
 function loadScanners() {
   props.api
@@ -153,6 +159,12 @@ function restoreParameters() {
   emit("update-input-technology", requiredInputTechnology.value);
   requiredInputVulnerability.value = false;
   emit("update-input-vulnerability", requiredInputVulnerability.value);
+  requiredInputDatabase.value = false;
+  emit("update-input-database", requiredInputDatabase.value);
+  requiredInputTable.value = false;
+  emit("update-input-table", requiredInputTable.value);
+  requiredInputColumn.value = false;
+  emit("update-input-column", requiredInputColumn.value);
 }
 
 function processConfiguration(conf) {
@@ -165,6 +177,13 @@ function processConfiguration(conf) {
   requiredInputVulnerability.value =
     conf.input_vulnerabilities.supported && conf.input_vulnerabilities.required;
   emit("update-input-vulnerability", requiredInputVulnerability.value);
+  requiredInputDatabase.value =
+    conf.databases.supported && conf.databases.required;
+  emit("update-input-database", requiredInputDatabase.value);
+  requiredInputTable.value = conf.tables.supported && conf.tables.required;
+  emit("update-input-table", requiredInputTable.value);
+  requiredInputColumn.value = conf.columns.supported && conf.columns.required;
+  emit("update-input-column", requiredInputColumn.value);
 }
 
 function onTool(toolId) {

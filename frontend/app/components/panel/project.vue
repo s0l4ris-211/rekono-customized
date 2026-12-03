@@ -84,6 +84,9 @@ const projectBadges = reactive({
   ports: "",
   technologies: "",
   paths: "",
+  databases: "",
+  tables: "",
+  columns: "",
   osint: "",
   credentials: "",
   vulnerabilities: "",
@@ -134,6 +137,24 @@ const items = computed(() => [
         to: `/projects/${route.params.project_id}/paths`,
         badge: projectBadges.paths || undefined,
       },
+      {
+        label: "Databases",
+        icon: "i-lucide-database",
+        to: `/projects/${route.params.project_id}/databases`,
+        badge: projectBadges.databases || undefined,
+      },
+      {
+        label: "Tables",
+        icon: "i-lucide-table",
+        to: `/projects/${route.params.project_id}/tables`,
+        badge: projectBadges.tables || undefined,
+      },
+      {
+        label: "Columns",
+        icon: "i-lucide-columns-3",
+        to: `/projects/${route.params.project_id}/columns`,
+        badge: projectBadges.columns || undefined,
+      },
     ],
   },
   {
@@ -141,12 +162,6 @@ const items = computed(() => [
     icon: "i-lucide-scan",
     defaultOpen: true,
     children: [
-      {
-        label: "OSINT",
-        icon: "i-lucide-rss",
-        to: `/projects/${route.params.project_id}/osint`,
-        badge: projectBadges.osint || undefined,
-      },
       {
         label: "Credentials",
         icon: "i-lucide-key",
@@ -263,6 +278,24 @@ function loadProjectBadges() {
       .then(
         (response: object) =>
           (projectBadges.paths = formatCount(response.total)),
+      ),
+    api
+      .list("databases/", openFindings, false, 1, 1)
+      .then(
+        (response: object) =>
+          (projectBadges.databases = formatCount(response.total)),
+      ),
+    api
+      .list("tables/", openFindings, false, 1, 1)
+      .then(
+        (response: object) =>
+          (projectBadges.tables = formatCount(response.total)),
+      ),
+    api
+      .list("columns/", openFindings, false, 1, 1)
+      .then(
+        (response: object) =>
+          (projectBadges.columns = formatCount(response.total)),
       ),
     api
       .list("osint/", activeFindings, false, 1, 1)

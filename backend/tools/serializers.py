@@ -113,12 +113,21 @@ class ConfigurationSerializer(SimpleConfigurationSerializer):
           by the users, and whether it needs them to run.
         input_vulnerabilities: Whether the configuration accepts vulnerabilities
           provided by the users, and whether it needs them to run.
+        databases: Whether the configuration accepts a database finding, and
+          whether it needs one to run.
+        tables: Whether the configuration accepts a table finding, and whether
+          it needs one to run.
+        columns: Whether the configuration accepts a column finding, and whether
+          it needs one to run.
     """
 
     tool = SimpleToolSerializer(many=False, read_only=True)
     wordlists = SerializerMethodField(read_only=True)
     input_technologies = SerializerMethodField(read_only=True)
     input_vulnerabilities = SerializerMethodField(read_only=True)
+    databases = SerializerMethodField(read_only=True)
+    tables = SerializerMethodField(read_only=True)
+    columns = SerializerMethodField(read_only=True)
 
     class Meta:
         """Serializer configuration adding the tool data to the configuration one."""
@@ -129,6 +138,9 @@ class ConfigurationSerializer(SimpleConfigurationSerializer):
             "wordlists",
             "input_technologies",
             "input_vulnerabilities",
+            "databases",
+            "tables",
+            "columns",
         )
 
     def _get_argument_requirement(self, configuration: Configuration, input_type: InputTypeName) -> dict[str, bool]:
@@ -181,3 +193,37 @@ class ConfigurationSerializer(SimpleConfigurationSerializer):
             The ``supported`` and ``required`` flags for the vulnerabilities.
         """
         return self._get_argument_requirement(instance, InputTypeName.VULNERABILITY)
+
+
+    def get_databases(self, instance: Any) -> dict[str, bool]:
+        """Check if the configuration accepts a database, and if it needs one.
+
+        Args:
+            instance: Configuration being serialized.
+
+        Returns:
+            The ``supported`` and ``required`` flags for the database.
+        """
+        return self._get_argument_requirement(instance, InputTypeName.DATABASE)
+
+    def get_tables(self, instance: Any) -> dict[str, bool]:
+        """Check if the configuration accepts a table, and if it needs one.
+
+        Args:
+            instance: Configuration being serialized.
+
+        Returns:
+            The ``supported`` and ``required`` flags for the table.
+        """
+        return self._get_argument_requirement(instance, InputTypeName.TABLE)
+
+    def get_columns(self, instance: Any) -> dict[str, bool]:
+        """Check if the configuration accepts a column, and if it needs one.
+
+        Args:
+            instance: Configuration being serialized.
+
+        Returns:
+            The ``supported`` and ``required`` flags for the column.
+        """
+        return self._get_argument_requirement(instance, InputTypeName.COLUMN)

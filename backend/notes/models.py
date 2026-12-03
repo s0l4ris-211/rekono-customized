@@ -5,11 +5,14 @@ from taggit.managers import TaggableManager
 
 from findings.models import (
     OSINT,
+    Column,
     Credential,
+    Database,
     Exploit,
     Host,
     Path,
     Port,
+    Table,
     Technology,
     Vulnerability,
 )
@@ -62,6 +65,9 @@ class Note(BaseLike):
         Vulnerability, related_name="notes", on_delete=models.CASCADE, null=True, blank=True
     )
     exploit = models.ForeignKey(Exploit, related_name="notes", on_delete=models.CASCADE, null=True, blank=True)
+    database = models.ForeignKey(Database, related_name="notes", on_delete=models.CASCADE, null=True, blank=True)
+    table = models.ForeignKey(Table, related_name="notes", on_delete=models.CASCADE, null=True, blank=True)
+    column = models.ForeignKey(Column, related_name="notes", on_delete=models.CASCADE, null=True, blank=True)
     title = models.TextField(max_length=200, validators=[Validator(Regex.NAME, code="title")])
     body = models.TextField(blank=True, null=True)
     tags = TaggableManager()
@@ -90,6 +96,9 @@ class Note(BaseLike):
                         self.technology,
                         self.vulnerability,
                         self.exploit,
+                        self.database,
+                        self.table,
+                        self.column,
                     ]
                     if link
                 ]

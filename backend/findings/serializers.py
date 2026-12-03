@@ -18,11 +18,14 @@ from findings.framework.serializers import (
 )
 from findings.models import (
     OSINT,
+    Column,
     Credential,
+    Database,
     Exploit,
     Host,
     Path,
     Port,
+    Table,
     Technology,
     Vulnerability,
 )
@@ -321,3 +324,41 @@ class ExploitSerializer(TriageFindingSerializer):
             "edb_id",
             "reference",
         )
+
+
+class DatabaseSerializer(FindingSerializer):
+    """Serializer of a database discovered on a target."""
+
+    class Meta:
+        """Serializer configuration adding the database fields to the common ones."""
+
+        model = Database
+        fields = FindingSerializer.Meta.fields + ("target", "name", "dbms", "table")
+
+
+class TableSerializer(FindingSerializer):
+    """Serializer of a table discovered in a database.
+
+    Attributes:
+        database: Database where the table was found.
+    """
+
+    class Meta:
+        """Serializer configuration adding the table fields to the common ones."""
+
+        model = Table
+        fields = FindingSerializer.Meta.fields + ("database", "name", "column")
+
+
+class ColumnSerializer(FindingSerializer):
+    """Serializer of a column discovered in a table.
+
+    Attributes:
+        table: Table where the column was found.
+    """
+
+    class Meta:
+        """Serializer configuration adding the column fields to the common ones."""
+
+        model = Column
+        fields = FindingSerializer.Meta.fields + ("table", "name", "data_type")

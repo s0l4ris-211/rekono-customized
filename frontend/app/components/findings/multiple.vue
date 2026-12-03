@@ -94,6 +94,7 @@ const props = defineProps<{
   headerHideTitle?: boolean;
   disableUrlSync?: boolean;
   linkToOriginalPage?: string;
+  disableItemLink?: boolean;
 }>();
 
 const userStore = useUserStore();
@@ -132,8 +133,10 @@ const config: CrudConfig<Finding> = reactive({
   entityNamePlural: props.entityNamePlural,
   icon: props.icon,
   headerHideTitle: props.headerHideTitle || false,
-  itemLink: (finding: Finding) =>
-    `/projects/${finding.project}/${props.entityNamePlural.toLowerCase()}/${finding.id}`,
+  itemLink: props.disableItemLink
+    ? undefined
+    : (finding: Finding) =>
+        `/projects/${finding.project}/${props.entityNamePlural.toLowerCase()}/${finding.id}`,
   get tableColumns() {
     return [
       {

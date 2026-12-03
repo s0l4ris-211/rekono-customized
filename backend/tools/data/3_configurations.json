@@ -712,5 +712,243 @@
             "default_scanned_port": null,
             "deprecated": false
         }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 52,
+        "migration": "0005_add_ghauri",
+        "fields": {
+            "tool": 21,
+            "name": "1. Enumerate databases",
+            "command_template": "-r {wordlist} --level=3 --batch --dbs",
+            "stage": 4,
+            "default": true,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 53,
+        "migration": "0005_add_ghauri",
+        "fields": {
+            "tool": 21,
+            "name": "2. Enumerate tables (edit -D before running)",
+            "command_template": "-r {wordlist} --level=3 --batch -D {database} --tables",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 54,
+        "migration": "0005_add_ghauri",
+        "fields": {
+            "tool": 21,
+            "name": "3. Enumerate columns (edit -D/-T before running)",
+            "command_template": "-r {wordlist} --level=3 --batch -D {database} -T {table} --columns",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 55,
+        "migration": "0005_add_ghauri",
+        "fields": {
+            "tool": 21,
+            "name": "4a. Dump selected columns (edit -D/-T/-C before running)",
+            "command_template": "-r {wordlist} --level=3 --batch -D {database} -T {table} -C {column} --dump",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 56,
+        "migration": "0005_add_ghauri",
+        "fields": {
+            "tool": 21,
+            "name": "4b. Dump everything (no selection)",
+            "command_template": "-r {wordlist} --level=3 --batch --dump",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 57,
+        "migration": "0006_add_feroxbuster",
+        "fields": {
+            "tool": 22,
+            "name": "Standard wordlist",
+            "command_template": "-u {url} {intensity} -o {output} --json --insecure --no-state --silent {wordlist} {headers}",
+            "stage": 4,
+            "default": true,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 58,
+        "migration": "0006_add_feroxbuster",
+        "fields": {
+            "tool": 22,
+            "name": "Wordlist with common extensions",
+            "command_template": "-u {url} {intensity} -o {output} --json --insecure --no-state --silent -x pdf,js,html,php,txt,json,docx,bak,old,zip,sql,env,config,asp,aspx,jsp,py,xml,yml,conf,ini,log,doc,xls,xlsx,csv {wordlist} {headers}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 59,
+        "migration": "0006_add_feroxbuster",
+        "fields": {
+            "tool": 22,
+            "name": "Recursive",
+            "command_template": "-u {url} {intensity} -o {output} --json --insecure --no-state --silent --depth 3 {wordlist} {headers}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 60,
+        "migration": "0006_add_feroxbuster",
+        "fields": {
+            "tool": 22,
+            "name": "Deep recursive",
+            "command_template": "-u {url} {intensity} -o {output} --json --insecure --no-state --silent --depth 0 {wordlist} {headers}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 61,
+        "migration": "0007_add_dalfox",
+        "fields": {
+            "tool": 23,
+            "name": "Basic scan",
+            "command_template": "url -u {url} {intensity} -o {output} --format json {headers}",
+            "stage": 4,
+            "default": true,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 62,
+        "migration": "0007_add_dalfox",
+        "fields": {
+            "tool": 23,
+            "name": "WAF evasion",
+            "command_template": "url -u {url} {intensity} -o {output} --format json --waf-evasion {headers}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 63,
+        "migration": "0007_add_dalfox",
+        "fields": {
+            "tool": 23,
+            "name": "Proxy scan",
+            "command_template": "url -u {url} {intensity} -o {output} --format json --proxy http://localhost:8080 {headers}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 64,
+        "migration": "0007_add_dalfox",
+        "fields": {
+            "tool": 23,
+            "name": "Deep scan",
+            "command_template": "url -u {url} {intensity} -o {output} --format json --deep-scan {headers}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 65,
+        "migration": "0008_add_wpscan",
+        "fields": {
+            "tool": 24,
+            "name": "Vulnerability scan",
+            "command_template": "{url} --no-update --random-user-agent --format json --output {output}",
+            "stage": 4,
+            "default": true,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 66,
+        "migration": "0008_add_wpscan",
+        "fields": {
+            "tool": 24,
+            "name": "Full enumeration",
+            "command_template": "{url} --enumerate vp,vt,u --no-update --random-user-agent --format json --output {output}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 67,
+        "migration": "0008_add_wpscan",
+        "fields": {
+            "tool": 24,
+            "name": "User enumeration",
+            "command_template": "{url} --enumerate u --no-update --random-user-agent --format json --output {output}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
+    },
+    {
+        "model": "tools.configuration",
+        "pk": 68,
+        "migration": "0008_add_wpscan",
+        "fields": {
+            "tool": 24,
+            "name": "Password brute force",
+            "command_template": "{url} {wordlist} --no-update --random-user-agent --format json --output {output}",
+            "stage": 4,
+            "default": false,
+            "default_scanned_port": null,
+            "deprecated": false
+        }
     }
 ]

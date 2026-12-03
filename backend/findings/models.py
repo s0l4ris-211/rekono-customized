@@ -629,3 +629,71 @@ class Exploit(TriageFinding):
                 else None
             )
         return None
+
+
+class Database(Finding):
+    """Database discovered on a target, typically by a SQL injection tool.
+
+    Attributes:
+        target: Target where the database was found.
+        name: Name of the database, as the tool enumerates it.
+        dbms: Database management system that hosts it, if known.
+    """
+
+    target = models.ForeignKey(Target, related_name="database", on_delete=models.DO_NOTHING, blank=True, null=True)
+    name = models.TextField(max_length=100)
+    dbms = models.TextField(max_length=50, blank=True, null=True)
+
+    _unique_fields = [Finding.UniqueField("target"), Finding.UniqueField("name", ignore_case=True)]
+    _root_findings = ("target",)
+    _filters = [Finding.Filter(str, "name", contains=True, processor=lambda n: n.lower())]
+    _parse_mapping = {InputKeyword.DATABASE_NAME: "name"}
+
+
+class Table(Finding):
+    """Table discovered inside a database, typically by a SQL injection tool.
+
+    Attributes:
+        database: Database where the table was found.
+        name: Name of the table, as the tool enumerates it.
+    """
+
+    database = models.ForeignKey(Database, related_name="table", on_delete=models.DO_NOTHING, blank=True, null=True)
+    name = models.TextField(max_length=100)
+
+    _unique_fields = [Finding.UniqueField("database"), Finding.UniqueField("name", ignore_case=True)]
+    _root_findings = ("database",)
+    _filters = [Finding.Filter(str, "name", contains=True, processor=lambda n: n.lower())]
+    _parse_mapping = {
+        InputKeyword.TABLE_NAME: "name",
+        InputKeyword.DATABASE_NAME: lambda instance, task: instance.database.name if instance.database else None,
+    }
+    _parse_dependencies = ["database"]
+
+
+class Column(Finding):
+    """Column discovered inside a table, typically by a SQL injection tool.
+
+    Attributes:
+        table: Table where the column was found.
+        name: Name of the column, as the tool enumerates it.
+        data_type: Data type of the column, if the tool reports it.
+    """
+
+    table = models.ForeignKey(Table, related_name="column", on_delete=models.DO_NOTHING, blank=True, null=True)
+    name = models.TextField(max_length=100)
+    data_type = models.TextField(max_length=50, blank=True, null=True)
+
+    _unique_fields = [Finding.UniqueField("table"), Finding.UniqueField("name", ignore_case=True)]
+    _root_findings = ("table",)
+    _filters = [Finding.Filter(str, "name", contains=True, processor=lambda n: n.lower())]
+    _parse_mapping = {
+        InputKeyword.COLUMN_NAME: "name",
+        InputKeyword.TABLE_NAME: lambda instance, task: instance.table.name if instance.table else None,
+        InputKeyword.DATABASE_NAME: lambda instance, task: (
+            instance.table.database.name if instance.table and instance.table.database else None
+        ),
+    }
+    _parse_dependencies = ["table"]
+
+

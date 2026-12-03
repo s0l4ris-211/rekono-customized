@@ -91,6 +91,9 @@ class TaskSerializer(RelatedNotesSerializer):
             "wordlists",
             "input_technologies",
             "input_vulnerabilities",
+            "databases",
+            "tables",
+            "columns",
             "executions",
             "notes",
             "reports",
@@ -199,6 +202,9 @@ class TaskSerializer(RelatedNotesSerializer):
             for input_type, field in [
                 (InputTypeName.TECHNOLOGY, "input_technologies"),
                 (InputTypeName.VULNERABILITY, "input_vulnerabilities"),
+                (InputTypeName.DATABASE, "databases"),
+                (InputTypeName.TABLE, "tables"),
+                (InputTypeName.COLUMN, "columns"),
             ]:
                 if len(attrs.get(field, [])) > 0 and not Input.objects.filter(
                     argument__configuration=attrs.get("configuration"), type__name=input_type
@@ -208,6 +214,9 @@ class TaskSerializer(RelatedNotesSerializer):
             attrs["configuration"] = None
             attrs["input_technologies"] = []
             attrs["input_vulnerabilities"] = []
+            attrs["databases"] = []
+            attrs["tables"] = []
+            attrs["columns"] = []
         else:
             raise ValidationError(
                 {

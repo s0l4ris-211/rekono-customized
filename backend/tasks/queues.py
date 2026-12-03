@@ -109,11 +109,11 @@ class TasksQueue(BaseScanQueue):
         """
         if task.scheduled_at:
             task.enqueued_at = task.scheduled_at
-            job = self.queue.enqueue_at(task.scheduled_at, self.consume, task=task, on_success=self._scheduled_callback)
+            job = self.queue.enqueue_at(task.scheduled_at, self.consume, task_id=task.id, on_success=self._scheduled_callback)
             self.logger.info(f"[Task] Task {task.id} will be enqueued at {task.scheduled_at}")
         else:
             task.enqueued_at = timezone.now()
-            job = self.queue.enqueue(self.consume, task=task, on_success=self._scheduled_callback)
+            job = self.queue.enqueue(self.consume, task_id=task.id, on_success=self._scheduled_callback)
             self.logger.info(f"[Task] Task {task.id} has been enqueued")
         task.rq_job_id = job.id
         task.save(update_fields=["enqueued_at", "rq_job_id"])
@@ -121,7 +121,7 @@ class TasksQueue(BaseScanQueue):
 
     @staticmethod
     @job("tasks")
-    def consume(task: Task) -> Task | None:
+    def consume(task_id: int) -> Task | None:
         """Plan and enqueue the executions of one task.
 
         The task target is re-validated against the deny list before any
@@ -134,12 +134,16 @@ class TasksQueue(BaseScanQueue):
         over and over.
 
         Args:
-            task: Task to plan, as it was when the job was enqueued.
+            task_id: Identifier of the task to plan, looked up fresh here instead
+              of pickling the instance at enqueue time, since a pickled snapshot
+              could predate the m2m relations (databases/tables/columns/wordlists)
+              that a request sets right after creating the task.
 
         Returns:
             The task, which the success callback needs to schedule its next
             repetition.
         """
+        task = Task.objects.get(id=task_id)
         BaseScanQueue.logger.info(f"[Task] Task {task.id} has started")
         try:
             TargetValidator(Regex.TARGET)(task.target.target)
@@ -184,7 +188,7 @@ class TasksQueue(BaseScanQueue):
         """
         executions = TasksQueue.calculate_executions(
             task.configuration,
-            [],
+            list(task.databases.all()) + list(task.tables.all()) + list(task.columns.all()),
             task.get_scoped_target_ports(),
             task.input_vulnerabilities.all(),
             task.input_technologies.all(),
@@ -247,7 +251,7 @@ class TasksQueue(BaseScanQueue):
         for execution_job in plan:
             executions = TasksQueue.calculate_executions(
                 execution_job.step.configuration,
-                [],  # No findings from previous steps yet; those become available once dependencies run
+                list(task.databases.all()) + list(task.tables.all()) + list(task.columns.all()),  # Findings from previous steps aren't available yet, but the task's own selections are
                 task.get_scoped_target_ports(),
                 task.input_vulnerabilities.all(),
                 task.input_technologies.all(),

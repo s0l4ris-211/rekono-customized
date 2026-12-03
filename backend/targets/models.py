@@ -4,6 +4,7 @@ import ipaddress
 import re
 import socket
 from typing import Any
+from urllib.parse import urlparse
 
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -36,8 +37,16 @@ class Target(BaseInput):
     _filters = [BaseInput.Filter(type=TargetType, field="type")]
     _parse_mapping = {
         InputKeyword.TARGET: "target",
-        InputKeyword.HOST: "target",
-        InputKeyword.URL: lambda instance, task: instance.get_url(instance.target, task=task),
+        InputKeyword.HOST: lambda instance, task: (
+            urlparse(instance.target).hostname
+            if instance.type == TargetType.URL
+            else instance.target
+        ),
+        InputKeyword.URL: lambda instance, task: (
+            instance.target
+            if instance.type == TargetType.URL
+            else instance.get_url(instance.target, task=task)
+        ),
     }
     _project_field = "project"
     _dns_cache = Cache(prefix="dns")
@@ -83,6 +92,18 @@ class Target(BaseInput):
             return TargetType.IP_RANGE
         if cls.resolve_domain(target) is not None:
             return TargetType.DOMAIN
+        # A full URL is only accepted once every other, simpler shape has been ruled
+        # out, so a bare IP or domain never gets misclassified as a URL with no path
+        parsed = urlparse(target)
+        if parsed.scheme in ("http", "https") and parsed.hostname:
+            host = parsed.hostname
+            try:
+                ipaddress.ip_address(host)
+                return TargetType.URL
+            except ValueError:
+                pass
+            if cls.resolve_domain(host) is not None:
+                return TargetType.URL
         BaseInput.logger.warning(f"[Security] Invalid target {target}")
         raise ValidationError(
             "Invalid target. IP address, IP range or domain is required",
@@ -146,6 +167,19 @@ class Target(BaseInput):
             fields["domain"] = self.target
         elif self.type in [TargetType.PRIVATE_IP, TargetType.PUBLIC_IP]:
             fields["ip"] = self.target
+        elif self.type == TargetType.URL:
+            host = urlparse(self.target).hostname
+            if not host:
+                return None
+            try:
+                ipaddress.ip_address(host)
+                fields["ip"] = host
+            except ValueError:
+                ip = self.resolve_domain(host)
+                if not ip:
+                    return None
+                fields["ip"] = ip
+                fields["domain"] = host
         else:
             return None
         return Host.objects.create_finding(execution, **{**fields, "created_from_user_input": True})

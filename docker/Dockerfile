@@ -171,7 +171,7 @@ WORKDIR /code
 
 # Install hacking tools supported via apt
 RUN apt update && \
-    TOOLS="nmap theharvester nikto sslscan sslyze cmseek zaproxy exploitdb metasploit-framework joomscan gitleaks smbmap nuclei gobuster seclists dirb" && \
+    TOOLS="nmap theharvester nikto sslscan sslyze cmseek zaproxy exploitdb metasploit-framework joomscan gitleaks smbmap nuclei gobuster seclists dirb feroxbuster dalfox wpscan" && \
     apt install --yes --no-install-recommends $TOOLS $BACKEND_DEBIAN_DEPENDENCIES libcap2-bin git ca-certificates sudo binutils file && \
     # Finish any pending package configuration so dpkg is left in a clean state
     dpkg --configure -a && \
@@ -186,10 +186,12 @@ RUN apt update && \
     uv pip install --system --break-system-packages --exclude-newer "2 days" ssh-audit dirsearch && \
     # Install hacking tools from source
     mkdir -p /opt && \
+    git clone https://github.com/r0oth3x49/ghauri.git /opt/ghauri && \
     git clone https://github.com/fullhunt/log4j-scan.git /opt/log4j-scan && \
     git clone https://github.com/fullhunt/spring4shell-scan.git /opt/spring4shell-scan && \
     git clone https://github.com/maldevel/EmailHarvester.git /opt/EmailHarvester && \
     git clone https://github.com/internetwache/GitTools.git /opt/GitTools && \
+    uv pip install --system --break-system-packages --python /opt/python/bin/python -e /opt/ghauri && \
     uv pip install --system --break-system-packages --python /opt/python/bin/python -r /opt/log4j-scan/requirements.txt && \
     uv pip install --system --break-system-packages --python /opt/python/bin/python -r /opt/spring4shell-scan/requirements.txt && \
     uv pip install --system --break-system-packages --python /opt/python/bin/python -r /opt/EmailHarvester/requirements.txt && \
