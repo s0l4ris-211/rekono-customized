@@ -1,5 +1,5 @@
 <p align="center">
-  ![Rekono](./frontend/public/logo-light.png)
+  <img src="./frontend/public/logo-light.png" width="450" alt="Rekono">
 </p>
 
 **Automate the recon, keep your time for the part that actually needs a hacker**
