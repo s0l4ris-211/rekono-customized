@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/logo-dark.png">
-    <img src="frontend/public/logo-light.png" width="450" alt="Rekono">
-  </picture>
+  ![Rekono](./frontend/public/logo-light.png)
 </p>
 
 **Automate the recon, keep your time for the part that actually needs a hacker**
